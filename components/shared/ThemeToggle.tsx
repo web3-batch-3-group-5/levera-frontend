@@ -3,80 +3,80 @@
 import { useTheme } from '@/providers/ThemeProvider';
 import { Button } from '@/components/shared/Button';
 import { Moon, Sun, Computer } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
 
-  // Close dropdown when clicking outside
+  // Prevent hydration mismatch
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
+    setMounted(true);
   }, []);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
+  const cycleTheme = () => {
+    if (theme === 'light') {
+      setTheme('dark');
+    } else if (theme === 'dark') {
+      setTheme('system');
+    } else {
+      setTheme('light');
+    }
+  };
+
+  const getThemeIcon = () => {
+    if (!mounted) return <Computer className='size-4' />;
+
+    switch (theme) {
+      case 'dark':
+        return <Moon className='size-4' />;
+      case 'light':
+        return <Sun className='size-4' />;
+      case 'system':
+      default:
+        return <Computer className='size-4' />;
+    }
+  };
+
+  const getThemeLabel = () => {
+    if (!mounted) return 'Auto';
+
+    switch (theme) {
+      case 'dark':
+        return 'Dark';
+      case 'light':
+        return 'Light';
+      case 'system':
+      default:
+        return 'Auto';
+    }
+  };
+
+  // Show loading state during hydration
+  if (!mounted) {
+    return (
+      <Button
+        variant='ghost'
+        size='sm'
+        className='gap-2 px-3 py-2 h-auto rounded-full border border-border/50 bg-background/60 backdrop-blur-sm opacity-50'
+        disabled
+      >
+        <Computer className='size-4' />
+        <span className='text-xs font-medium'>Auto</span>
+      </Button>
+    );
+  }
 
   return (
-    <div className='relative' ref={menuRef}>
-      <Button variant='ghost' size='icon' onClick={toggleMenu} aria-label='Toggle theme' className='h-9 w-9 rounded-md'>
-        {theme === 'dark' ? (
-          <Moon className='h-[1.2rem] w-[1.2rem]' />
-        ) : theme === 'light' ? (
-          <Sun className='h-[1.2rem] w-[1.2rem]' />
-        ) : (
-          <Computer className='h-[1.2rem] w-[1.2rem]' />
-        )}
-      </Button>
-
-      {isOpen && (
-        <div className='absolute right-0 mt-2 w-36 bg-card rounded-md shadow-lg overflow-hidden z-50 border'>
-          <div className='py-1' role='menu' aria-orientation='vertical'>
-            <button
-              className={`flex w-full items-center px-3 py-2 text-sm hover:bg-accent ${theme === 'light' ? 'bg-muted/60' : ''}`}
-              onClick={() => {
-                setTheme('light');
-                setIsOpen(false);
-              }}
-              role='menuitem'
-            >
-              <Sun className='mr-2 h-4 w-4' />
-              Light
-            </button>
-            <button
-              className={`flex w-full items-center px-3 py-2 text-sm hover:bg-accent ${theme === 'dark' ? 'bg-muted/60' : ''}`}
-              onClick={() => {
-                setTheme('dark');
-                setIsOpen(false);
-              }}
-              role='menuitem'
-            >
-              <Moon className='mr-2 h-4 w-4' />
-              Dark
-            </button>
-            <button
-              className={`flex w-full items-center px-3 py-2 text-sm hover:bg-accent ${theme === 'system' ? 'bg-muted/60' : ''}`}
-              onClick={() => {
-                setTheme('system');
-                setIsOpen(false);
-              }}
-              role='menuitem'
-            >
-              <Computer className='mr-2 h-4 w-4' />
-              System
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+    <Button
+      variant='ghost'
+      size='sm'
+      onClick={cycleTheme}
+      className='gap-2 px-3 py-2 h-auto rounded-full border border-border/50 hover:border-border bg-background/60 backdrop-blur-sm hover:bg-primary/10 transition-all duration-200'
+      aria-label={`Switch to ${theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light'} theme`}
+    >
+      {getThemeIcon()}
+      <span className='text-xs font-medium'>{getThemeLabel()}</span>
+    </Button>
   );
 }

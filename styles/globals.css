@@ -4,57 +4,102 @@
 
 @layer base {
   :root {
+    /* Black & Pink Theme - Light Mode */
     --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --foreground: 0 0% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 0 0% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 330 81% 60%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --popover-foreground: 0 0% 12%;
+
+    /* Smooth Pink Primary Colors */
+    --primary: 330 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 330 75% 75%;
+    --primary-dark: 330 95% 55%;
+
+    /* Secondary Colors with Pink Undertones */
+    --secondary: 330 15% 94%;
+    --secondary-foreground: 0 0% 20%;
+
+    /* Muted Colors with Subtle Pink */
+    --muted: 330 8% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Pink Accent */
+    --accent: 330 25% 92%;
+    --accent-foreground: 330 15% 25%;
+
+    /* Status Colors */
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 70% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    /* UI Elements */
+    --border: 330 8% 88%;
+    --input: 330 8% 94%;
+    --ring: 330 85% 65%;
+
+    /* Chart Colors - Pink & Dark Themed */
+    --chart-1: 330 85% 65%;
+    --chart-2: 300 70% 55%;
+    --chart-3: 270 60% 50%;
+    --chart-4: 240 50% 45%;
+    --chart-5: 210 40% 40%;
+
+    --radius: 0.75rem;
   }
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 330 81% 60%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    /* Black & Pink Theme - Dark Mode */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 90%;
+
+    /* Bright Pink for Dark Mode */
+    --primary: 330 90% 70%;
+    --primary-foreground: 0 0% 8%;
+    --primary-light: 330 80% 80%;
+    --primary-dark: 330 100% 60%;
+
+    /* Dark Secondary with Pink Undertones */
+    --secondary: 330 15% 12%;
+    --secondary-foreground: 0 0% 85%;
+
+    /* Dark Muted with Subtle Pink */
+    --muted: 330 10% 10%;
+    --muted-foreground: 0 0% 65%;
+
+    /* Dark Pink Accent */
+    --accent: 330 20% 15%;
+    --accent-foreground: 330 85% 75%;
+
+    /* Status Colors for Dark Mode */
+    --destructive: 0 85% 70%;
+    --destructive-foreground: 0 0% 8%;
+    --success: 142 75% 50%;
+    --success-foreground: 0 0% 8%;
+    --warning: 38 95% 65%;
+    --warning-foreground: 0 0% 8%;
+
+    /* Dark UI Elements */
+    --border: 330 15% 18%;
+    --input: 330 10% 15%;
+    --ring: 330 90% 70%;
+
+    /* Chart Colors - Pink & Dark Gradient */
+    --chart-1: 330 90% 70%;
+    --chart-2: 300 80% 65%;
+    --chart-3: 270 70% 60%;
+    --chart-4: 240 60% 55%;
+    --chart-5: 210 50% 50%;
+
+    --radius: 0.75rem;
   }
 }
 
@@ -64,5 +109,330 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glow-effect {
+    @apply relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, transparent 50%, hsl(var(--primary)) 100%);
+    border-radius: inherit;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .glow-effect:hover::before {
+    opacity: 0.6;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(300 85% 70%) 50%, hsl(270 80% 75%) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(320 90% 70%) 50%, hsl(310 95% 75%) 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(340 80% 65%) 50%, hsl(350 75% 70%) 100%);
+  }
+
+  .gradient-dark {
+    background: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(330 20% 15%) 50%, hsl(0 0% 4%) 100%);
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(315 85% 70%) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--primary) / 0.05) 25%,
+      hsl(var(--background)) 50%,
+      hsl(var(--primary) / 0.08) 75%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  .gradient-card {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--card) / 0.8) 0%,
+      hsl(var(--primary) / 0.03) 50%,
+      hsl(var(--card) / 0.9) 100%
+    );
+  }
+
+  .glass-card {
+    @apply backdrop-blur-sm bg-card/90 border border-border/40 shadow-lg;
+  }
+
+  .pink-bg-section {
+    background-color: hsl(var(--primary) / 0.08);
+  }
+
+  .pink-bg-light {
+    background-color: hsl(var(--primary) / 0.05);
+  }
+
+  .pink-bg-card {
+    background-color: hsl(var(--primary) / 0.03);
+  }
+
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  .pink-pulse {
+    animation: pink-pulse 3s ease-in-out infinite;
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .hero-gradient {
+    background: radial-gradient(ellipse at center top, hsl(var(--primary) / 0.08) 0%, transparent 70%);
+  }
+
+  .neon-border {
+    position: relative;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(45deg, hsl(var(--primary)), transparent, hsl(var(--primary)));
+    border-radius: inherit;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: xor;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, hsl(var(--card) / 0.8) 0%, hsl(var(--card) / 0.4) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+
+  .feature-icon {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(315 90% 65%) 50%, hsl(300 85% 70%) 100%);
+    box-shadow:
+      0 8px 32px hsl(var(--primary) / 0.5),
+      0 0 0 1px hsl(var(--primary) / 0.2);
+  }
+
+  .hero-gradient {
+    background: radial-gradient(
+      ellipse at center top,
+      hsl(var(--primary) / 0.12) 0%,
+      hsl(var(--primary) / 0.05) 50%,
+      transparent 100%
+    );
+  }
+
+  .pink-glow {
+    box-shadow:
+      0 0 20px hsl(var(--primary) / 0.3),
+      0 0 40px hsl(var(--primary) / 0.2),
+      0 0 60px hsl(var(--primary) / 0.1);
+  }
+
+  .gradient-border {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(315 85% 70%) 100%);
+    border-radius: inherit;
+  }
+
+  .slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .slide-up-delay-1 {
+    animation-delay: 0.2s;
+  }
+
+  .slide-up-delay-2 {
+    animation-delay: 0.4s;
+  }
+
+  .slide-up-delay-3 {
+    animation-delay: 0.6s;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    grid-auto-rows: min-content;
+  }
+
+  .bento-item-lg {
+    grid-column: span 2;
+  }
+
+  .cyber-text {
+    position: relative;
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+
+  .progress-bar {
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--primary)) 0%, transparent 100%);
+    border-radius: 2px;
+    transform-origin: left;
+    animation: progressExpand 2s ease-out infinite alternate;
+  }
+
+  .floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .floating-elements::before,
+  .floating-elements::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.1) 0%, transparent 70%);
+    animation: floatAround 20s ease-in-out infinite;
+  }
+
+  .floating-elements::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .floating-elements::after {
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 10s;
+  }
+
+  .navbar-glow {
+    box-shadow: 0 4px 32px rgba(var(--primary), 0.1);
+  }
+
+  .nav-item-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-item-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, hsl(var(--primary) / 0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .nav-item-glow:hover::before {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+  }
+  100% {
+    box-shadow:
+      0 0 40px hsl(var(--primary) / 0.7),
+      0 0 60px hsl(var(--primary) / 0.3);
+  }
+}
+
+@keyframes pink-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 40px hsl(var(--primary) / 0.6),
+      0 0 80px hsl(var(--primary) / 0.4);
+  }
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressExpand {
+  0% {
+    transform: scaleX(0.3);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes floatAround {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  75% {
+    transform: translate(20px, 10px) scale(1.05);
   }
 }

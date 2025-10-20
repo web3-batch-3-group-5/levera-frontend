@@ -79,70 +79,110 @@ export function Dashboard() {
       </div>
 
       {/* Featured Pools Section */}
-      <div>
-        <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-xl font-semibold'>Featured Lending Pools</h2>
-          <Button variant='ghost' className='text-sm gap-1' onClick={() => router.push('/pools')}>
-            View All Pools <ArrowRight className='size-3.5' />
+      <div className='space-y-6'>
+        <div className='flex justify-between items-center'>
+          <div>
+            <h2 className='text-2xl font-bold mb-2'>Featured Lending Pools</h2>
+            <p className='text-sm text-muted-foreground'>Discover high-yield opportunities and start earning</p>
+          </div>
+          <Button
+            variant='outline'
+            className='gap-2 neon-border hover:bg-primary/10'
+            onClick={() => router.push('/pools')}
+          >
+            View All Pools <ArrowRight className='size-4' />
           </Button>
         </div>
 
         {isLoadingPools ? (
           <LoadingSkeleton variant='card' count={3} />
         ) : pools.length > 0 ? (
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+          <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6'>
             {pools.slice(0, 3).map((pool, index) => (
               <div
                 key={index}
-                className='bg-card rounded-lg border p-6 space-y-4 cursor-pointer hover:shadow-md transition-shadow'
+                className='group glass-card rounded-2xl p-4 lg:p-6 space-y-4 cursor-pointer hover:scale-[1.02] transition-all duration-300 relative overflow-hidden'
                 onClick={() => router.push(`/pools/${poolAddresses[index]}`)}
               >
-                <div className='flex justify-between items-center'>
-                  <h3 className='font-semibold'>
-                    {pool.loanTokenSymbol}/{pool.collateralTokenSymbol}
-                  </h3>
-                  <span
-                    className={`px-2 py-0.5 text-xs rounded-full ${
-                      pool.positionType === 0
-                        ? 'bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-400'
-                        : 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-400'
-                    }`}
+                {/* Gradient accent bar */}
+                <div className='absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary/50'></div>
+
+                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3'>
+                  <div className='flex-1 min-w-0'>
+                    <h3 className='text-lg lg:text-xl font-bold text-gradient-primary mb-1 truncate'>
+                      {pool.loanTokenSymbol}/{pool.collateralTokenSymbol}
+                    </h3>
+                    <p className='text-xs lg:text-sm text-muted-foreground'>Trading Pair</p>
+                  </div>
+                  <div className='flex-shrink-0'>
+                    <span
+                      className={`inline-block px-2 lg:px-3 py-1 text-xs font-semibold rounded-full border whitespace-nowrap ${
+                        pool.positionType === 0
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800'
+                          : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/30 dark:text-rose-400 dark:border-rose-800'
+                      }`}
+                    >
+                      {pool.positionType === 0 ? 'LONG' : 'SHORT'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className='grid grid-cols-2 gap-3 lg:gap-4'>
+                  <div className='bg-muted/30 rounded-xl p-3 lg:p-4 text-center min-w-0'>
+                    <p className='text-xs text-muted-foreground mb-2 truncate'>Interest Rate</p>
+                    <p className='text-xl lg:text-2xl font-bold text-primary'>
+                      {Number(pool.interestRate).toFixed(2)}%
+                    </p>
+                  </div>
+                  <div className='bg-muted/30 rounded-xl p-3 lg:p-4 text-center min-w-0'>
+                    <p className='text-xs text-muted-foreground mb-2 truncate'>Liquidation</p>
+                    <p className='text-xl lg:text-2xl font-bold text-foreground'>
+                      {Number(pool.liquidationThresholdPercentage).toFixed(0)}%
+                    </p>
+                  </div>
+                </div>
+
+                <div className='space-y-3'>
+                  <div className='flex justify-between items-center text-sm'>
+                    <span className='text-muted-foreground flex-shrink-0'>Pool Status</span>
+                    <span
+                      className={`font-medium text-right ${pool.isActive ? 'text-emerald-500' : 'text-orange-500'}`}
+                    >
+                      {pool.isActive ? 'Active' : 'Inactive'}
+                    </span>
+                  </div>
+
+                  <Button
+                    className='w-full gradient-primary border-0 text-white group-hover:scale-105 transition-transform text-sm lg:text-base'
+                    onClick={e => {
+                      e.stopPropagation();
+                      router.push(`/margin/${poolAddresses[index]}/trade`);
+                    }}
                   >
-                    {pool.positionType === 0 ? 'LONG' : 'SHORT'}
-                  </span>
+                    <TrendingUp className='size-4 mr-2 flex-shrink-0' />
+                    <span className='truncate'>Start Trading</span>
+                  </Button>
                 </div>
-
-                <div className='grid grid-cols-2 gap-4'>
-                  <div>
-                    <p className='text-xs text-muted-foreground'>Interest Rate</p>
-                    <p className='font-medium'>{Number(pool.interestRate).toFixed(2)}%</p>
-                  </div>
-                  <div>
-                    <p className='text-xs text-muted-foreground'>Liquidation Threshold</p>
-                    <p className='font-medium'>{Number(pool.liquidationThresholdPercentage).toFixed(0)}%</p>
-                  </div>
-                </div>
-
-                <Button
-                  variant='default'
-                  size='sm'
-                  className='w-full'
-                  onClick={e => {
-                    e.stopPropagation();
-                    router.push(`/margin/${poolAddresses[index]}/trade`);
-                  }}
-                >
-                  <TrendingUp className='size-3.5 mr-1' /> Trade Now
-                </Button>
               </div>
             ))}
           </div>
         ) : (
-          <div className='text-center py-12 border rounded-lg bg-card'>
-            <p className='text-muted-foreground'>No lending pools available yet.</p>
-            <Button variant='link' onClick={() => router.push('/pools/create')}>
-              Create first pool
-            </Button>
+          <div className='text-center py-16 glass-card rounded-2xl'>
+            <div className='max-w-md mx-auto space-y-4'>
+              <div className='feature-icon p-4 rounded-2xl mx-auto mb-6'>
+                <Coins className='size-8 text-white' />
+              </div>
+              <h3 className='text-xl font-semibold'>No Pools Available</h3>
+              <p className='text-muted-foreground'>
+                Be the first to create a lending pool and start earning fees from traders.
+              </p>
+              <Button
+                className='gradient-primary border-0 text-white mt-4'
+                onClick={() => router.push('/pools/create')}
+              >
+                Create First Pool
+              </Button>
+            </div>
           </div>
         )}
       </div>
